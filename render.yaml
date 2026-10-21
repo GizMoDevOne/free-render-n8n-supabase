@@ -66,6 +66,14 @@ services:
       - key: N8N_PROXY_HOPS
         value: 1
 
+      # Task runners et paquets communautaires
+      - key: N8N_RUNNERS_GRANT_TOKEN_TTL
+        value: 120
+      - key: N8N_RUNNERS_TASK_TIMEOUT
+        value: 300
+      - key: N8N_UNVERIFIED_PACKAGES_ENABLED
+        value: true
+
       # URL du Webhook (à mettre à jour après le premier déploiement)
-      - key: WEBHOOK_URL
+      - key: N8N_WEBHOOK_URL
         sync: false

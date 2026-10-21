@@ -90,7 +90,7 @@ Cette méthode utilise un fichier de configuration "Infrastructure as Code" pour
 
 - DB_POSTGRESDB_PASSWORD : Le mot de passe de votre base de données.
 
-- WEBHOOK_URL : Pour l'instant, mettez n'importe quoi (ex: TBD), nous le corrigerons après.
+- N8N_WEBHOOK_URL : Pour l'instant, mettez n'importe quoi (ex: TBD), nous le corrigerons après.
 
 Cliquez sur Apply. Render va démarrer le déploiement. Passez directement à l'étape 4.
 
@@ -159,7 +159,7 @@ Pour que les webhooks fonctionnent correctement, n8n doit connaître sa propre U
 
 | Key           | Value                                     |
 | :------------ | :---------------------------------------- |
-| `WEBHOOK_URL` | `https://votre-nom-service.onrender.com/` |
+| `N8N_WEBHOOK_URL` | `https://votre-nom-service.onrender.com/` |
 
 (n'oubliez pas le `/` à la fin, ex: https://votre-nom-service.onrender.com/)
 
@@ -183,7 +183,7 @@ DB_POSTGRESDB_SCHEMA=public
 N8N_PUSH_BACKEND=sse
 N8N_BLOCK_XMLHTTPREQUESTS=false
 N8N_PROXY_HOPS=1
-WEBHOOK_URL=https://votre-nom-service.onrender.com/
+N8N_WEBHOOK_URL=https://votre-nom-service.onrender.com/
 ```
 
 ---
@@ -194,7 +194,7 @@ WEBHOOK_URL=https://votre-nom-service.onrender.com/
 2.  Render va commencer à télécharger l'image Docker et lancer n8n.
 3.  Regardez les **Logs**. Le premier démarrage peut prendre 3 à 5 minutes car n8n doit créer les tables dans votre base de données Supabase.
 4.  Attendez de voir le message : `Editor is now accessible via: http://localhost:5678/` (dans les logs Render, cela signifie que c'est prêt).
-5.  Si vous êtes passé par l'option d'installation A, rendez-vous sur **Render** dans la section environnement pour renseigner la variable `WEBHOOK_URL` avec votre URL de déploiement finale.
+5.  Si vous êtes passé par l'option d'installation A, rendez-vous sur **Render** dans la section environnement pour renseigner la variable `N8N_WEBHOOK_URL` avec votre URL de déploiement finale.
 
 ---
 

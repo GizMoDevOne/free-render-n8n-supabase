@@ -76,9 +76,9 @@ Vous avez deux options pour déployer n8n. La méthode **Blueprint (recommandée
 
 Cette méthode utilise un fichier de configuration "Infrastructure as Code" pour dire à Render exactement comment configurer le serveur.
 
-1. Utilisez le fichier nommé `render-n8n-supabase.yaml` dans le dépôt GitHub ou en cliquez directement sur le bouton suivant :
+1. Utilisez le fichier nommé `render.yaml` dans le dépôt GitHub ou en cliquez directement sur le bouton suivant :
 
-[![Deployer n8n sur Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
+[![Deployer n8n sur Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/GizMoDevOne/free-render-n8n-supabase)
 
 *(Si le bouton ne fonctionne pas directement, allez sur Render, faites "New > Blueprint", et sélectionnez le dépôt GitHub).*
 
@@ -125,7 +125,8 @@ Dans la section **Environment Variables** sur Render, cliquez sur **"Add Environ
 | `N8N_PORT`            | `5678`              | n8n écoute sur ce port par défaut       |
 | `N8N_PROTOCOL`        | `https`             | Pour avoir une connexion sécurisée      |
 | `GENERIC_TIMEZONE`    | `Europe/Paris`      | Pour avoir la bonne heure dans vos logs |
-| `N8N_ENABLED_MODULES` | `chat-hub`          | Pour avoir la fonctionnalité de chat    |
+| `N8N_ENABLED_MODULES` | `chat-hub`          | Pour avoir la fonctionnalité de chat (dépréciée, supprimée en n8n 4) |
+| `NODE_OPTIONS`        | `--max-old-space-size=320` | **Indispensable :** sans cela n8n plante par manque de mémoire sur les 512 Mo |
 | `N8N_ENCRYPTION_KEY`  | *(voir ci-dessous)* | **TRÈS IMPORTANT**                      |
 
 > **⚠️ Générer la clé de chiffrement (N8N_ENCRYPTION_KEY) :**
@@ -151,7 +152,6 @@ Utilisez les infos notées à l'Étape 1.
 | Key                          | Value   | Description                                          |
 | :--------------------------- | :------ | :--------------------------------------------------- |
 | `N8N_PUSH_BACKEND`           | `sse`   | Utilise Server-Sent Events (compatible Render)       |
-| `N8N_BLOCK_XMLHTTPREQUESTS`  | `false` | Autorise les requêtes XHR depuis le navigateur       |
 | `N8N_PROXY_HOPS`             | `1`     | Indique à n8n qu'il est derrière 1 reverse proxy     |
 
 ### D. Configuration Webhook (Optionnel mais recommandé)
@@ -171,6 +171,7 @@ N8N_PORT=5678
 N8N_PROTOCOL=https
 GENERIC_TIMEZONE=Europe/Paris
 N8N_ENABLED_MODULES=chat-hub
+NODE_OPTIONS=--max-old-space-size=320
 N8N_ENCRYPTION_KEY=votre-clé-aléatoire-de-32-caractères
 DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED=false
 DB_TYPE=postgresdb
@@ -181,7 +182,6 @@ DB_POSTGRESDB_USER=votre-user-supabase
 DB_POSTGRESDB_PASSWORD=votre-mot-de-passe-supabase
 DB_POSTGRESDB_SCHEMA=public
 N8N_PUSH_BACKEND=sse
-N8N_BLOCK_XMLHTTPREQUESTS=false
 N8N_PROXY_HOPS=1
 N8N_WEBHOOK_URL=https://votre-nom-service.onrender.com/
 ```
@@ -234,6 +234,12 @@ Comme vous êtes sur le plan gratuit de Render, si personne n'utilise n8n pendan
 *   **Solution :** Pour éviter cela, vous pouvez utiliser un service gratuit comme [UptimeRobot](https://uptimerobot.com/?rid=7e7eefb05d096f) pour "pinger" votre URL n8n toutes les 5 minutes, ce qui gardera le service actif.
 
 ### 2 - Mise à jour de n8n
+> **⚠️ Passage de n8n 2.x à 3.x :** l'image `latest` installe désormais n8n 3. Avant de redéployer :
+> *   Consultez **Settings > Migration Report** dans votre instance : des anciens nœuds (Function, Cron, Interval, etc.) sont [supprimés en v3](https://docs.n8n.io/changelog/v30-breaking-changes).
+> *   Exportez vos workflows et sauvegardez votre base de données.
+> *   Vérifiez que votre projet Supabase utilise [PostgreSQL 16 ou plus récent](https://docs.n8n.io/deploy/host-n8n/install-options/production-requirements).
+> *   Ajoutez la variable `NODE_OPTIONS` (voir étape 3) si elle n'est pas déjà définie sur Render.
+
 Pour mettre à jour n8n vers une version plus récente :
 1.  Allez sur le dashboard Render.
 2.  Allez dans votre Web Service.

@@ -154,7 +154,16 @@ Utilisez les infos notées à l'Étape 1.
 | `N8N_PUSH_BACKEND`           | `sse`   | Utilise Server-Sent Events (compatible Render)       |
 | `N8N_PROXY_HOPS`             | `1`     | Indique à n8n qu'il est derrière 1 reverse proxy     |
 
-### D. Configuration Webhook (Optionnel mais recommandé)
+### D. Économie de ressources
+| Key                                | Value  | Description |
+| :--------------------------------- | :----- | :---------- |
+| `N8N_CONCURRENCY_PRODUCTION_LIMIT` | `1`    | Une seule exécution de production à la fois (les suivantes attendent leur tour) |
+| `EXECUTIONS_DATA_MAX_AGE`          | `168`  | Conserve l'historique 7 jours au lieu de 14 |
+| `EXECUTIONS_DATA_PRUNE_MAX_COUNT`  | `1000` | Conserve au maximum 1000 exécutions au lieu de 10000 |
+
+> **Option :** si vos workflows s'exécutent très souvent, ajoutez `EXECUTIONS_DATA_SAVE_ON_SUCCESS=none` pour ne plus enregistrer les exécutions réussies. Vous perdez alors leur historique (voir étape 6).
+
+### E. Configuration Webhook (Optionnel mais recommandé)
 Pour que les webhooks fonctionnent correctement, n8n doit connaître sa propre URL. Comme nous n'avons pas encore l'URL finale, vous pouvez revenir ici après le déploiement, ou deviner l'URL qui sera souvent : `https://<nom-de-votre-service>.onrender.com`.
 
 | Key           | Value                                     |
@@ -183,6 +192,9 @@ DB_POSTGRESDB_PASSWORD=votre-mot-de-passe-supabase
 DB_POSTGRESDB_SCHEMA=public
 N8N_PUSH_BACKEND=sse
 N8N_PROXY_HOPS=1
+N8N_CONCURRENCY_PRODUCTION_LIMIT=1
+EXECUTIONS_DATA_MAX_AGE=168
+EXECUTIONS_DATA_PRUNE_MAX_COUNT=1000
 N8N_WEBHOOK_URL=https://votre-nom-service.onrender.com/
 ```
 

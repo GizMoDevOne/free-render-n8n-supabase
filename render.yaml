@@ -68,6 +68,15 @@ services:
       - key: NODE_OPTIONS
         value: --max-old-space-size=320
 
+      # One production execution at a time to limit memory spikes, others are queued
+      - key: N8N_CONCURRENCY_PRODUCTION_LIMIT
+        value: 1
+      # Keep 7 days / 1000 executions to spare the 500 MB Supabase database
+      - key: EXECUTIONS_DATA_MAX_AGE
+        value: 168
+      - key: EXECUTIONS_DATA_PRUNE_MAX_COUNT
+        value: 1000
+
       # Task runners et paquets communautaires
       - key: N8N_RUNNERS_GRANT_TOKEN_TTL
         value: 120
